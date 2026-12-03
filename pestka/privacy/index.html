@@ -24,7 +24,7 @@
 <body>
 <main>
 <h1>Polityka prywatności — PEStka</h1>
-<p><em>Ostatnia aktualizacja: 2 grudnia 2026</em></p>
+<p><em>Ostatnia aktualizacja: 3 grudnia 2026</em></p>
 
 <p><strong>PEStka</strong> („Aplikacja”) to aplikacja do nauki do Państwowego Egzaminu
 Specjalizacyjnego (PES) na podstawie publicznie dostępnych pytań CEM. Administratorem danych
@@ -90,6 +90,12 @@ Ta polityka opisuje, co Aplikacja faktycznie przetwarza — i czego nie robi.</p
   <tr><td><strong>Zakup pełnego dostępu</strong>: identyfikator produktu, czas zakupu i potwierdzenie ze sklepu; przy kodzie z App Store także nazwa akcji, w której go rozdano. Danych karty nie widzimy — płatność obsługuje Google Play albo App Store</td>
       <td>Nadanie dostępu i jego odtworzenie na innym urządzeniu; rozliczenie akcji, w których rozdajemy kody</td>
       <td>Firestore i Cloud Functions (Google), UE</td></tr>
+  <tr><td><strong>Zakup na stronie pestka.app</strong>: identyfikator konta, adres e-mail z logowania, kupiony produkt i cena, data, numer zamówienia (nadajemy go sami) i numer transakcji w Przelewy24, rodzaj metody płatności (np. BLIK — bez danych karty ani rachunku), Twoja zgoda na natychmiastowy dostęp z wersją jej brzmienia i godziną, a przy zwrocie — kwota i data zwrotu</td>
+      <td>Zawarcie i wykonanie umowy (nadanie dostępu, zwrot, reklamacja), potwierdzenie zakupu mailem, rozliczenia podatkowe, dowód, że zgodę wyraziłeś</td>
+      <td>Firestore i Cloud Functions (Google), region <code>europe-west3</code></td></tr>
+  <tr><td><strong>Dane do faktury</strong> — tylko jeśli w kasie zaznaczysz „Chcę fakturę”: imię i nazwisko albo nazwa firmy, adres i NIP (NIP podajesz, gdy faktura ma być na firmę)</td>
+      <td>Wystawienie i wysłanie faktury, rozliczenia podatkowe. Dane trafiają do zapisu zakupu i w mailu do nas (kontakt@pestka.app), z którego ręcznie wystawiamy fakturę; widzisz je też w potwierdzeniu zamówienia (PDF)</td>
+      <td>Firestore i Cloud Functions (Google), region <code>europe-west3</code>; Brevo (wysyłka maila)</td></tr>
   <tr><td><strong>Twój wynik z CEM</strong>, jeśli sam go wpiszesz po egzaminie — <strong>tylko za zgodą</strong> „Wynik CEM”</td>
       <td>Sprawdzenie, czy prognoza zdania mówiła prawdę; w raportach wyłącznie w zestawieniach</td>
       <td>Firestore (Google), region <code>europe-west3</code></td></tr>
@@ -121,6 +127,12 @@ ciasteczka Google Analytics.</p>
 <p><strong>Okres przechowywania.</strong> Dziennik nauki, dane konta i skrót identyfikatora instalacji: do usunięcia konta. Statystyki użycia:
 <strong>14 miesięcy</strong> od zdarzenia, niezależnie od konta — nie są z nim powiązane. Raporty awarii: 90 dni
 (okres Firebase Crashlytics).</p>
+<p>Dane zakupu na stronie przetwarzamy, żeby zawrzeć i wykonać umowę (art. 6 ust. 1 lit. b RODO), wystawić fakturę i prowadzić
+rozliczenia podatkowe (art. 6 ust. 1 lit. c RODO) oraz bronić się przed roszczeniami, np. udowodnić, że przed zapłatą
+zażądałeś natychmiastowego dostępu (art. 6 ust. 1 lit. f RODO). Dane do faktury (imię i nazwisko albo nazwę firmy, adres, NIP)
+przetwarzamy, bo poprosiłeś o fakturę, a prawo podatkowe każe ją wystawić i przechowywać (art. 6 ust. 1 lit. c RODO). Podanie
+tych danych jest dobrowolne, ale bez nich nie wystawimy faktury. Przechowujemy je przez 5 lat od końca roku, w którym
+kupiłeś dostęp. Usunięcie konta tego zapisu nie kasuje — tylko on pozwala nam rozliczyć zakup i ewentualny zwrot.</p>
 
 <h2>Strona pestka.app i ciasteczka</h2>
 <p>Na stronie pestka.app <strong>przed Twoją zgodą nie pobieramy kodu Google Analytics i nie zapisujemy jego
@@ -146,6 +158,13 @@ Dostęp do danych w Firestore mają wyłącznie właściciel konta (reguły bezp
 <p><strong>Brevo</strong> (Sendinblue SAS, Francja) wysyła w naszym imieniu wiadomość po końcu doby pełnego dostępu. Dostaje Twój
 adres e-mail i treść tej jednej wiadomości. Dane zostają w Unii Europejskiej. Brevo anonimowo liczy otwarcia wiadomości
 i kliknięcia w niej: widzimy tylko, ile razy ją otwarto, a nie kto to zrobił.</p>
+<p><strong>PayPro S.A.</strong> (Przelewy24), ul. Pastelowa 8, 60-198 Poznań, prowadzi płatności na stronie pestka.app. Przekazujemy mu
+Twój adres e-mail, kwotę, opis produktu (np. „PEStka: Pełny dostęp PES, 90 dni”) i nasz numer zamówienia. Dane, które
+podajesz na stronie płatności (np. bank, numer rachunku, dane karty), zbiera już PayPro jako <strong>osobny administrator</strong> —
+my ich nie dostajemy. Zasady PayPro: <a href="https://www.przelewy24.pl/obowiazek-informacyjny-rodo-platnicy">przelewy24.pl/obowiazek-informacyjny-rodo-platnicy</a>.</p>
+<p><strong>Brevo</strong> wysyła także potwierdzenie zakupu na stronie pestka.app: dostaje Twój adres e-mail i treść tego potwierdzenia
+(produkt, cena, numer zamówienia, regulamin w załączniku, a jeśli poprosisz o fakturę — dane do faktury). Gdy poprosisz o fakturę,
+Brevo dostarcza też nam mail z danymi do jej wystawienia.</p>
 
 <h2 id="usuniecie">Twoje prawa i usunięcie danych</h2>
 <p>Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz
@@ -208,7 +227,12 @@ basis is our legitimate interest in maintaining and improving the service (Art. 
 Google (Firebase; Crashlytics and Analytics may process data outside the EEA under the EU–US Data Privacy
 Framework), Brevo (e-mail after the full-access day ends, EU) and Cloudflare, Inc., which serves question packs from <code>paczki.pestka.app</code> (Cloudflare R2) and,
 as our hosting provider, processes IP addresses and request headers, also outside the EEA under the EU–US Data
-Privacy Framework and standard contractual clauses. <strong>You can delete your account and all data yourself, immediately: in the app (Profile → Delete
+Privacy Framework and standard contractual clauses. Purchases on pestka.app are processed by PayPro S.A. (Przelewy24, Poznań), which receives your e-mail address, the amount,
+the product description and our order number, and acts as a separate controller for the payment details you enter on its
+page. If you tick "I want an invoice", we also process your name or company name, address and (optionally) tax ID (NIP) to issue
+the invoice and for tax records. We keep purchase records (account id, e-mail, product, price, dates, order and transaction numbers, payment method
+type and your consent to immediate access) for 5 years after the end of the year of purchase for tax purposes and to
+handle refunds and complaints; Brevo sends the purchase confirmation e-mail. <strong>You can delete your account and all data yourself, immediately: in the app (Profile → Delete
 account) or at <a href="https://pestka.app/konto/usun">pestka.app/konto/usun</a>.</strong> Intended for adults
 (physicians); not a medical device. Controller: Mateusz Olczyk, <a href="mailto:kontakt@pestka.app">kontakt@pestka.app</a>.</p>
 </main>
