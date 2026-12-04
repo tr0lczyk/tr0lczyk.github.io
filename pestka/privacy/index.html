@@ -108,13 +108,13 @@ Ta polityka opisuje, co Aplikacja faktycznie przetwarza — i czego nie robi.</p
   <tr><td><strong>Komentarz, jeśli go napiszesz:</strong> treść (do 500 znaków), pseudonim nadany przez nas (np. „Zdający 4821”), numer pytania, data i godzina, stan komentarza (widoczny, ukryty do sprawdzenia, usunięty) oraz skrót identyfikatora Twojego konta. Ze skrótu nie da się odczytać identyfikatora konta; służy do tego, żeby inni mogli zablokować Twoje komentarze, a Ty usunąć własne</td>
       <td>Pokazanie komentarza innym użytkownikom; usuwanie własnych komentarzy; blokowanie autora przez czytających. <strong>Treść, pseudonim i datę widzi każdy użytkownik Aplikacji</strong></td>
       <td>Firestore (Google), region <code>europe-west3</code></td></tr>
-  <tr><td><strong>Dane autora komentarzy:</strong> wersja zasad komentarzy, którą zaakceptowałeś, i czas akceptacji; pseudonim; liczniki wysłanych komentarzy (do limitu 5 na dobę); informacja o blokadzie pisania, jeśli ją nałożyliśmy</td>
+  <tr><td><strong>Dane autora komentarzy:</strong> wersja zasad komentarzy, którą zaakceptowałeś, i czas akceptacji; pseudonim; czas wysłania ostatnich komentarzy i zgłoszeń (pilnujemy nim limitów, np. 5 komentarzy na dobę); skróty treści 50 ostatnich komentarzy, żeby nie przyjąć dwa razy tego samego tekstu (ze skrótu nie da się odczytać treści; oba zapisy kasujemy razem z kontem); informacja o blokadzie pisania, jeśli ją nałożyliśmy</td>
       <td>Dowód akceptacji zasad; ochrona przed spamem; egzekwowanie zasad</td>
       <td>Firestore (Google), region <code>europe-west3</code>, przy koncie; zapisuje tylko serwer</td></tr>
   <tr><td><strong>Zgłoszenie komentarza, jeśli je wyślesz z Aplikacji:</strong> który komentarz, powód z listy, opis (jeśli go dodasz), data oraz identyfikator Twojego konta</td>
       <td>Sprawdzenie zgłoszenia. Jeśli jesteś zalogowany kontem Google albo Apple, o decyzji napiszemy na adres z logowania</td>
       <td>Firestore (Google), region <code>europe-west3</code>; powiadomienie o zgłoszeniu dostajemy mailem (Brevo, UE)</td></tr>
-  <tr><td><strong>Zgłoszenie z formularza <a href="https://pestka.app/zglos-tresc">pestka.app/zglos-tresc</a></strong> (bez konta): wskazane miejsce, powód z listy, opis, data i — jeśli go podasz — Twój adres e-mail. Przez dobę przechowujemy też skrót adresu IP, z którego przyszło zgłoszenie; samego adresu nie zapisujemy</td>
+  <tr><td><strong>Zgłoszenie z formularza <a href="https://pestka.app/zglos-tresc">pestka.app/zglos-tresc</a></strong> (bez konta): wskazane miejsce, powód z listy, opis, data i — jeśli go podasz — Twój adres e-mail. Zapisujemy też skrót adresu IP, z którego przyszło zgłoszenie, i kasujemy go najpóźniej następnego dnia; samego adresu nie zapisujemy</td>
       <td>Sprawdzenie zgłoszenia i odpowiedź, jeśli podałeś adres; skrót adresu IP służy wyłącznie do ograniczenia liczby zgłoszeń z jednego miejsca</td>
       <td>Firestore (Google), region <code>europe-west3</code>; powiadomienie o zgłoszeniu dostajemy mailem (Brevo, UE) — bez Twojego adresu</td></tr>
   <tr><td><strong>Dziennik moderacji:</strong> który komentarz, decyzja (przywrócony, usunięty, blokada pisania), powód, data, kto zdecydował. <strong>Bez treści komentarza</strong></td>
@@ -161,8 +161,10 @@ kupiłeś dostęp. Usunięcie konta tego zapisu nie kasuje — tylko on pozwala 
 (art. 6 ust. 1 lit. b RODO). Filtrowanie przed publikacją, zgłoszenia, blokady pisania i dziennik moderacji prowadzimy
 w prawnie uzasadnionym interesie: chcemy chronić użytkowników i pacjentów przed nadużyciami oraz móc wykazać, jak rozpatrzyliśmy
 zgłoszenie (art. 6 ust. 1 lit. f RODO). Komentarz przechowujemy, dopóki go nie usuniesz albo nie usuniesz konta. Komentarz
-usunięty przez moderatora kasujemy po 30 dniach, żeby dało się go przywrócić po odwołaniu. Zgłoszenia i dziennik moderacji
-(bez treści komentarzy) przechowujemy 12 miesięcy od decyzji.</p>
+usunięty przez moderatora kasujemy po 30 dniach, żeby dało się go przywrócić po odwołaniu. Zgłoszenia przechowujemy
+nie dłużej niż 12 miesięcy od decyzji; gdy komentarz znika wcześniej, kasujemy je razem z nim. Zgłoszenie, którego nie
+rozpatrzyliśmy, kasujemy po 12 miesiącach od wysłania. Dziennik moderacji (bez treści komentarzy) przechowujemy 12 miesięcy
+od decyzji.</p>
 <p>W komentarzach nie wolno podawać danych pacjentów ani danych o zdrowiu konkretnych osób. Automat odrzuca komentarze
 z numerem PESEL, adresem e-mail, numerem telefonu i linkiem, zanim je zapiszemy; odrzuconego tekstu nie przechowujemy.</p>
 
@@ -277,7 +279,7 @@ handle refunds and complaints; Brevo sends the purchase confirmation e-mail. Sig
 a pseudonym we assign; your name, e-mail and photo are never shown. We store the text, the pseudonym, the question id,
 the time and a hash of your account id, plus the version of the comment rules you accepted, posting counters and any posting
 ban. Reports of comments (including those sent without an account at pestka.app/zglos-tresc, with the e-mail address you
-choose to give) and a moderation log without comment text are kept for 12 months. Deleting your account deletes
+choose to give) and a moderation log without comment text are kept for up to 12 months. Deleting your account deletes
 your comments. The list of authors you blocked stays on your device only. <strong>You can delete your account and all data yourself, immediately: in the app (Profile → Delete
 account) or at <a href="https://pestka.app/konto/usun">pestka.app/konto/usun</a>.</strong> Intended for adults
 (physicians); not a medical device. Controller: Mateusz Olczyk, <a href="mailto:kontakt@pestka.app">kontakt@pestka.app</a>.</p>
