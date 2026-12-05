@@ -24,7 +24,7 @@
 <body>
 <main>
 <h1>Polityka prywatności — PEStka</h1>
-<p><em>Ostatnia aktualizacja: 3 grudnia 2026</em></p>
+<p><em>Ostatnia aktualizacja: 5 grudnia 2026</em></p>
 
 <p><strong>PEStka</strong> („Aplikacja”) to aplikacja do nauki do Państwowego Egzaminu
 Specjalizacyjnego (PES) na podstawie publicznie dostępnych pytań CEM. Administratorem danych
@@ -51,6 +51,9 @@ Ta polityka opisuje, co Aplikacja faktycznie przetwarza — i czego nie robi.</p
   w regionie Unii Europejskiej, żeby wracał po reinstalacji i na www.</li>
   <li>Logowanie kontem Google jest <strong>opcjonalne</strong>; bez niego Aplikacja używa konta
   anonimowego.</li>
+  <li><strong>Komentarze pod pytaniami</strong> są publiczne dla użytkowników Aplikacji i podpisane pseudonimem, który
+  nadajemy sami. Nie pokazujemy przy nich imienia, adresu e-mail ani zdjęcia. Pisać mogą tylko osoby zalogowane;
+  czytanie niczego o Tobie nie zapisuje.</li>
 </ul>
 
 <h2>Jakie dane przetwarzamy i po co</h2>
@@ -102,10 +105,31 @@ Ta polityka opisuje, co Aplikacja faktycznie przetwarza — i czego nie robi.</p
   <tr><td><strong>Zbiorcze liczniki serwera</strong>: ile razy pobrano pakiety pytań i pliki startowe Aplikacji oraz ile razy wywołano nasze usługi (np. włączenie darmowej doby, potwierdzenie zakupu, logowanie) — w podziale na dzień, wersję i platformę Aplikacji oraz kraj. Bez identyfikatorów i bez adresów IP; na Twoim urządzeniu nic w tym celu nie zapisujemy ani nie odczytujemy</td>
       <td>Utrzymanie i rozwój usługi: żeby wiedzieć, które pakiety są pobierane, czy usługi działają i mniej więcej ile osób korzysta z Aplikacji</td>
       <td>U nas tylko sumy; liczymy je z danych Cloudflare (pobrania pakietów) i Google Cloud (wywołania usług)</td></tr>
+  <tr><td><strong>Komentarz, jeśli go napiszesz:</strong> treść (do 500 znaków), pseudonim nadany przez nas (np. „Zdający 4821”), numer pytania, data i godzina, stan komentarza (widoczny, ukryty do sprawdzenia, usunięty) oraz skrót identyfikatora Twojego konta. Ze skrótu nie da się odczytać identyfikatora konta; służy do tego, żeby inni mogli zablokować Twoje komentarze, a Ty usunąć własne</td>
+      <td>Pokazanie komentarza innym użytkownikom; usuwanie własnych komentarzy; blokowanie autora przez czytających. <strong>Treść, pseudonim i datę widzi każdy użytkownik Aplikacji</strong></td>
+      <td>Firestore (Google), region <code>europe-west3</code></td></tr>
+  <tr><td><strong>Dane autora komentarzy:</strong> wersja zasad komentarzy, którą zaakceptowałeś, i czas akceptacji; pseudonim; czas wysłania ostatnich komentarzy i zgłoszeń (pilnujemy nim limitów, np. 5 komentarzy na dobę); skróty treści 50 ostatnich komentarzy, żeby nie przyjąć dwa razy tego samego tekstu (ze skrótu nie da się odczytać treści; oba zapisy kasujemy razem z kontem); informacja o blokadzie pisania, jeśli ją nałożyliśmy</td>
+      <td>Dowód akceptacji zasad; ochrona przed spamem; egzekwowanie zasad</td>
+      <td>Firestore (Google), region <code>europe-west3</code>, przy koncie; zapisuje tylko serwer</td></tr>
+  <tr><td><strong>Zgłoszenie komentarza, jeśli je wyślesz z Aplikacji:</strong> który komentarz, powód z listy, opis (jeśli go dodasz), data oraz identyfikator Twojego konta</td>
+      <td>Sprawdzenie zgłoszenia. Jeśli jesteś zalogowany kontem Google albo Apple, o decyzji napiszemy na adres z logowania</td>
+      <td>Firestore (Google), region <code>europe-west3</code>; powiadomienie o zgłoszeniu dostajemy mailem (Brevo, UE)</td></tr>
+  <tr><td><strong>Zgłoszenie z formularza <a href="https://pestka.app/zglos-tresc">pestka.app/zglos-tresc</a></strong> (bez konta): wskazane miejsce, powód z listy, opis, data i — jeśli go podasz — Twój adres e-mail. Zapisujemy też skrót adresu IP, z którego przyszło zgłoszenie, i kasujemy go najpóźniej następnego dnia; samego adresu nie zapisujemy</td>
+      <td>Sprawdzenie zgłoszenia i odpowiedź, jeśli podałeś adres; skrót adresu IP służy wyłącznie do ograniczenia liczby zgłoszeń z jednego miejsca</td>
+      <td>Firestore (Google), region <code>europe-west3</code>; powiadomienie o zgłoszeniu dostajemy mailem (Brevo, UE) — bez Twojego adresu</td></tr>
+  <tr><td><strong>Dziennik moderacji:</strong> który komentarz, decyzja (przywrócony, usunięty, blokada pisania), powód, data, kto zdecydował. <strong>Bez treści komentarza</strong></td>
+      <td>Dowód, że decyzję podjął człowiek i dlaczego; rozpatrzenie odwołania</td>
+      <td>Firestore (Google), region <code>europe-west3</code></td></tr>
+  <tr><td><strong>Wiadomość o decyzji:</strong> jeśli usuniemy albo przywrócimy Twój komentarz, albo zablokujemy pisanie, wyślemy Ci o tym e-mail na adres z logowania Google albo Apple. W wiadomości jest treść komentarza, którego dotyczy decyzja</td>
+      <td>Informacja o decyzji i o tym, jak się odwołać</td>
+      <td>Firebase Authentication (adres); wiadomość wysyła Brevo, UE</td></tr>
+  <tr><td><strong>Lista zablokowanych autorów</strong> (skróty identyfikatorów autorów, których komentarzy nie chcesz widzieć)</td>
+      <td>Ukrycie tych komentarzy u Ciebie</td>
+      <td>Tylko na Twoim urządzeniu; nie wysyłamy jej na serwer</td></tr>
   <tr><td>Ustawienia (motyw, wybrana dziedzina)</td><td>Wygoda</td><td>Tylko lokalnie</td></tr>
 </table>
 <p>Nie przetwarzamy danych pacjentów, lokalizacji, kontaktów, zdjęć ani żadnych danych
-szczególnych kategorii. <strong>Aplikacja prosi o dostęp do Internetu i stanu sieci, a o zgodę na powiadomienia
+szczególnych kategorii. W komentarzach ich podawanie jest zabronione, a zgłoszone usuwamy w ciągu 24 godzin. <strong>Aplikacja prosi o dostęp do Internetu i stanu sieci, a o zgodę na powiadomienia
 dopiero wtedy, gdy sam wybierzesz przypomnienia (po zestawie, po zakupie albo „Przypomnij mi” na ekranie startu doby).
 Przypomnienia planuje telefon; nie wysyłamy ich z serwera. Aplikacja nie prosi o uprawnienie do identyfikatora
 reklamowego.</strong></p>
@@ -133,6 +157,16 @@ zażądałeś natychmiastowego dostępu (art. 6 ust. 1 lit. f RODO). Dane do fak
 przetwarzamy, bo poprosiłeś o fakturę, a prawo podatkowe każe ją wystawić i przechowywać (art. 6 ust. 1 lit. c RODO). Podanie
 tych danych jest dobrowolne, ale bez nich nie wystawimy faktury. Przechowujemy je przez 5 lat od końca roku, w którym
 kupiłeś dostęp. Usunięcie konta tego zapisu nie kasuje — tylko on pozwala nam rozliczyć zakup i ewentualny zwrot.</p>
+<p><strong>Komentarze.</strong> Treść komentarza, pseudonim i dane autora przetwarzamy, żeby świadczyć funkcję, z której korzystasz
+(art. 6 ust. 1 lit. b RODO). Filtrowanie przed publikacją, zgłoszenia, blokady pisania i dziennik moderacji prowadzimy
+w prawnie uzasadnionym interesie: chcemy chronić użytkowników i pacjentów przed nadużyciami oraz móc wykazać, jak rozpatrzyliśmy
+zgłoszenie (art. 6 ust. 1 lit. f RODO). Komentarz przechowujemy, dopóki go nie usuniesz albo nie usuniesz konta. Komentarz
+usunięty przez moderatora kasujemy po 30 dniach, żeby dało się go przywrócić po odwołaniu. Zgłoszenia przechowujemy
+nie dłużej niż 12 miesięcy od decyzji; gdy komentarz znika wcześniej, kasujemy je razem z nim. Zgłoszenie, którego nie
+rozpatrzyliśmy, kasujemy po 12 miesiącach od wysłania. Dziennik moderacji (bez treści komentarzy) przechowujemy 12 miesięcy
+od decyzji.</p>
+<p>W komentarzach nie wolno podawać danych pacjentów ani danych o zdrowiu konkretnych osób. Automat odrzuca komentarze
+z numerem PESEL, adresem e-mail, numerem telefonu i linkiem, zanim je zapiszemy; odrzuconego tekstu nie przechowujemy.</p>
 
 <h2>Strona pestka.app i ciasteczka</h2>
 <p>Na stronie pestka.app <strong>przed Twoją zgodą nie pobieramy kodu Google Analytics i nie zapisujemy jego
@@ -154,7 +188,7 @@ klauzul umownych. Firebase Crashlytics i Google Analytics dla Firebase mogą prz
 Gospodarczym, w tym w Stanach Zjednoczonych — na podstawie decyzji Komisji Europejskiej o odpowiednim stopniu
 ochrony (EU–US Data Privacy Framework) i standardowych klauzul umownych. Funkcje reklamowe Google Analytics
 (Google Signals, personalizacja reklam, połączenie z Google Ads) są wyłączone.
-Dostęp do danych w Firestore mają wyłącznie właściciel konta (reguły bezpieczeństwa) i administrator.</p>
+Dostęp do danych w Firestore mają wyłącznie właściciel konta (reguły bezpieczeństwa) i administrator, z wyjątkiem komentarzy, które są publiczne dla użytkowników Aplikacji.</p>
 <p><strong>Brevo</strong> (Sendinblue SAS, Francja) wysyła w naszym imieniu wiadomość po końcu doby pełnego dostępu. Dostaje Twój
 adres e-mail i treść tej jednej wiadomości. Dane zostają w Unii Europejskiej. Brevo anonimowo liczy otwarcia wiadomości
 i kliknięcia w niej: widzimy tylko, ile razy ją otwarto, a nie kto to zrobił.</p>
@@ -176,10 +210,19 @@ instalacji. Jeśli nie masz już dostępu do konta, napisz na adres kontaktowy z
 Odinstalowanie Aplikacji usuwa dane lokalne, ale nie kopię w Firestore.</p>
 <p><strong>Wypisanie z wiadomości.</strong> Każda wiadomość od nas ma link „Wypisz się”. Wystarczy go kliknąć albo odpisać
 „wypisz” na <a href="mailto:kontakt@pestka.app">kontakt@pestka.app</a>. Po wypisaniu nie wyślemy Ci już żadnej wiadomości.
+Wypisanie nie dotyczy wiadomości, które musimy wysłać w związku z Twoim zakupem albo z decyzją o Twoim komentarzu
+(usunięcie, przywrócenie, blokada pisania).
 Żeby o tym pamiętać, zapisujemy skrót Twojego adresu (nie da się z niego odczytać adresu) i datę wypisania. Ten zapis
 zostaje także po usunięciu konta, bo tylko on chroni przed kolejną wiadomością, gdyby to samo konto powstało jeszcze raz.</p>
 <p>Statystyki użycia nie są powiązane z kontem, więc usunięcie konta ich nie obejmuje — wygasają po 14 miesiącach.
 Żeby przestały powstawać, wyłącz zgodę.</p>
+<p><strong>Komentarze.</strong> Własny komentarz usuniesz od razu w Aplikacji: menu „⋯” przy komentarzu, „Usuń komentarz”. Usunięcie
+konta kasuje wszystkie Twoje komentarze, dane autora i Twoje zgłoszenia. Zostaje tylko dziennik moderacji, jeśli któryś
+z Twoich komentarzy był rozpatrywany: zapis bez treści komentarza, przechowywany do 12 miesięcy od decyzji.</p>
+<p>Jeśli w czyimś komentarzu są Twoje dane, zgłoś go w Aplikacji, przez formularz
+<a href="https://pestka.app/zglos-tresc">pestka.app/zglos-tresc</a> albo napisz na
+<a href="mailto:kontakt@pestka.app">kontakt@pestka.app</a>. Takie zgłoszenia rozpatrujemy w ciągu 24 godzin.
+Zasady komentarzy: <a href="https://pestka.app/zasady-komentarzy">pestka.app/zasady-komentarzy</a>.</p>
 
 <h2>Dzieci</h2>
 <p>Aplikacja jest przeznaczona dla lekarzy przygotowujących się do PES, czyli dla osób pełnoletnich.
@@ -232,7 +275,12 @@ the product description and our order number, and acts as a separate controller 
 page. If you tick "I want an invoice", we also process your name or company name, address and (optionally) tax ID (NIP) to issue
 the invoice and for tax records. We keep purchase records (account id, e-mail, product, price, dates, order and transaction numbers, payment method
 type and your consent to immediate access) for 5 years after the end of the year of purchase for tax purposes and to
-handle refunds and complaints; Brevo sends the purchase confirmation e-mail. <strong>You can delete your account and all data yourself, immediately: in the app (Profile → Delete
+handle refunds and complaints; Brevo sends the purchase confirmation e-mail. Signed-in users can post comments under questions (up to 500 characters). A comment is visible to all app users under
+a pseudonym we assign; your name, e-mail and photo are never shown. We store the text, the pseudonym, the question id,
+the time and a hash of your account id, plus the version of the comment rules you accepted, posting counters and any posting
+ban. Reports of comments (including those sent without an account at pestka.app/zglos-tresc, with the e-mail address you
+choose to give) and a moderation log without comment text are kept for up to 12 months. Deleting your account deletes
+your comments. The list of authors you blocked stays on your device only. <strong>You can delete your account and all data yourself, immediately: in the app (Profile → Delete
 account) or at <a href="https://pestka.app/konto/usun">pestka.app/konto/usun</a>.</strong> Intended for adults
 (physicians); not a medical device. Controller: Mateusz Olczyk, <a href="mailto:kontakt@pestka.app">kontakt@pestka.app</a>.</p>
 </main>
