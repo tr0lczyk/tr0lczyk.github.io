@@ -24,7 +24,7 @@
 <body>
 <main>
 <h1>Polityka prywatności — PEStka</h1>
-<p><em>Ostatnia aktualizacja: 5 grudnia 2026</em></p>
+<p><em>Ostatnia aktualizacja: 6 grudnia 2026</em></p>
 
 <p><strong>PEStka</strong> („Aplikacja”) to aplikacja do nauki do Państwowego Egzaminu
 Specjalizacyjnego (PES) na podstawie publicznie dostępnych pytań CEM. Administratorem danych
@@ -51,8 +51,8 @@ Ta polityka opisuje, co Aplikacja faktycznie przetwarza — i czego nie robi.</p
   w regionie Unii Europejskiej, żeby wracał po reinstalacji i na www.</li>
   <li>Logowanie kontem Google jest <strong>opcjonalne</strong>; bez niego Aplikacja używa konta
   anonimowego.</li>
-  <li><strong>Komentarze pod pytaniami</strong> są publiczne dla użytkowników Aplikacji i podpisane pseudonimem, który
-  nadajemy sami. Nie pokazujemy przy nich imienia, adresu e-mail ani zdjęcia. Pisać mogą tylko osoby zalogowane;
+  <li><strong>Komentarze pod pytaniami</strong> są publiczne dla użytkowników Aplikacji i podpisane pseudonimem. Na
+  początek nadajemy go sami, a w Profilu możesz zmienić go na własny. Nie pokazujemy przy nich imienia, adresu e-mail ani zdjęcia. Pisać mogą tylko osoby zalogowane;
   czytanie niczego o Tobie nie zapisuje.</li>
 </ul>
 
@@ -105,10 +105,10 @@ Ta polityka opisuje, co Aplikacja faktycznie przetwarza — i czego nie robi.</p
   <tr><td><strong>Zbiorcze liczniki serwera</strong>: ile razy pobrano pakiety pytań i pliki startowe Aplikacji oraz ile razy wywołano nasze usługi (np. włączenie darmowej doby, potwierdzenie zakupu, logowanie) — w podziale na dzień, wersję i platformę Aplikacji oraz kraj. Bez identyfikatorów i bez adresów IP; na Twoim urządzeniu nic w tym celu nie zapisujemy ani nie odczytujemy</td>
       <td>Utrzymanie i rozwój usługi: żeby wiedzieć, które pakiety są pobierane, czy usługi działają i mniej więcej ile osób korzysta z Aplikacji</td>
       <td>U nas tylko sumy; liczymy je z danych Cloudflare (pobrania pakietów) i Google Cloud (wywołania usług)</td></tr>
-  <tr><td><strong>Komentarz, jeśli go napiszesz:</strong> treść (do 500 znaków), pseudonim nadany przez nas (np. „Zdający 4821”), numer pytania, data i godzina, stan komentarza (widoczny, ukryty do sprawdzenia, usunięty) oraz skrót identyfikatora Twojego konta. Ze skrótu nie da się odczytać identyfikatora konta; służy do tego, żeby inni mogli zablokować Twoje komentarze, a Ty usunąć własne</td>
+  <tr><td><strong>Komentarz, jeśli go napiszesz:</strong> treść (do 500 znaków), pseudonim (na początek nadany przez nas, np. „Zdający 4821”; możesz go zmienić na własny), numer pytania, data i godzina, stan komentarza (widoczny, ukryty do sprawdzenia, usunięty) oraz skrót identyfikatora Twojego konta. Ze skrótu nie da się odczytać identyfikatora konta; służy do tego, żeby inni mogli zablokować Twoje komentarze, a Ty usunąć własne</td>
       <td>Pokazanie komentarza innym użytkownikom; usuwanie własnych komentarzy; blokowanie autora przez czytających. <strong>Treść, pseudonim i datę widzi każdy użytkownik Aplikacji</strong></td>
       <td>Firestore (Google), region <code>europe-west3</code></td></tr>
-  <tr><td><strong>Dane autora komentarzy:</strong> wersja zasad komentarzy, którą zaakceptowałeś, i czas akceptacji; pseudonim; czas wysłania ostatnich komentarzy i zgłoszeń (pilnujemy nim limitów, np. 5 komentarzy na dobę); skróty treści 50 ostatnich komentarzy, żeby nie przyjąć dwa razy tego samego tekstu (ze skrótu nie da się odczytać treści; oba zapisy kasujemy razem z kontem); informacja o blokadzie pisania, jeśli ją nałożyliśmy</td>
+  <tr><td><strong>Dane autora komentarzy:</strong> wersja zasad komentarzy, którą zaakceptowałeś, i czas akceptacji; pseudonim, data jego ostatniej zmiany i do 20 poprzednich pseudonimów (moderator widzi, pod jakimi nazwami pisałeś wcześniej); porzucony pseudonim przez 30 dni możesz odzyskać tylko Ty; czas wysłania ostatnich komentarzy i zgłoszeń (pilnujemy nim limitów, np. 5 komentarzy na dobę); skróty treści 50 ostatnich komentarzy, żeby nie przyjąć dwa razy tego samego tekstu (ze skrótu nie da się odczytać treści; oba zapisy kasujemy razem z kontem); informacja o blokadzie pisania, jeśli ją nałożyliśmy</td>
       <td>Dowód akceptacji zasad; ochrona przed spamem; egzekwowanie zasad</td>
       <td>Firestore (Google), region <code>europe-west3</code>, przy koncie; zapisuje tylko serwer</td></tr>
   <tr><td><strong>Zgłoszenie komentarza, jeśli je wyślesz z Aplikacji:</strong> który komentarz, powód z listy, opis (jeśli go dodasz), data oraz identyfikator Twojego konta</td>
@@ -117,7 +117,7 @@ Ta polityka opisuje, co Aplikacja faktycznie przetwarza — i czego nie robi.</p
   <tr><td><strong>Zgłoszenie z formularza <a href="https://pestka.app/zglos-tresc">pestka.app/zglos-tresc</a></strong> (bez konta): wskazane miejsce, powód z listy, opis, data i — jeśli go podasz — Twój adres e-mail. Zapisujemy też skrót adresu IP, z którego przyszło zgłoszenie, i kasujemy go najpóźniej następnego dnia; samego adresu nie zapisujemy</td>
       <td>Sprawdzenie zgłoszenia i odpowiedź, jeśli podałeś adres; skrót adresu IP służy wyłącznie do ograniczenia liczby zgłoszeń z jednego miejsca</td>
       <td>Firestore (Google), region <code>europe-west3</code>; powiadomienie o zgłoszeniu dostajemy mailem (Brevo, UE) — bez Twojego adresu</td></tr>
-  <tr><td><strong>Dziennik moderacji:</strong> który komentarz, decyzja (przywrócony, usunięty, blokada pisania), powód, data, kto zdecydował. <strong>Bez treści komentarza</strong></td>
+  <tr><td><strong>Dziennik moderacji:</strong> który komentarz, decyzja (przywrócony, usunięty, blokada pisania, przywrócenie pseudonimu nadanego przez nas), powód, data, kto zdecydował. <strong>Bez treści komentarza</strong></td>
       <td>Dowód, że decyzję podjął człowiek i dlaczego; rozpatrzenie odwołania</td>
       <td>Firestore (Google), region <code>europe-west3</code></td></tr>
   <tr><td><strong>Wiadomość o decyzji:</strong> jeśli usuniemy albo przywrócimy Twój komentarz, albo zablokujemy pisanie, wyślemy Ci o tym e-mail na adres z logowania Google albo Apple. W wiadomości jest treść komentarza, którego dotyczy decyzja</td>
@@ -276,7 +276,7 @@ page. If you tick "I want an invoice", we also process your name or company name
 the invoice and for tax records. We keep purchase records (account id, e-mail, product, price, dates, order and transaction numbers, payment method
 type and your consent to immediate access) for 5 years after the end of the year of purchase for tax purposes and to
 handle refunds and complaints; Brevo sends the purchase confirmation e-mail. Signed-in users can post comments under questions (up to 500 characters). A comment is visible to all app users under
-a pseudonym we assign; your name, e-mail and photo are never shown. We store the text, the pseudonym, the question id,
+a pseudonym we assign at first (you can change it to your own in Profile); your name, e-mail and photo are never shown. We store the text, the pseudonym (and up to 20 previous ones, for moderation), the question id,
 the time and a hash of your account id, plus the version of the comment rules you accepted, posting counters and any posting
 ban. Reports of comments (including those sent without an account at pestka.app/zglos-tresc, with the e-mail address you
 choose to give) and a moderation log without comment text are kept for up to 12 months. Deleting your account deletes
