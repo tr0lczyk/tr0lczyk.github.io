@@ -24,7 +24,7 @@
 <body>
 <main>
 <h1>Polityka prywatności — PEStka</h1>
-<p><em>Ostatnia aktualizacja: 8 grudnia 2026</em></p>
+<p><em>Ostatnia aktualizacja: 11 grudnia 2026</em></p>
 
 <p><strong>PEStka</strong> („Aplikacja”) to aplikacja do nauki do Państwowego Egzaminu
 Specjalizacyjnego (PES) na podstawie publicznie dostępnych pytań CEM. Administratorem danych
@@ -63,9 +63,9 @@ Ta polityka opisuje, co Aplikacja faktycznie przetwarza — i czego nie robi.</p
   <tr><td><strong>Anonimowy identyfikator konta</strong> (Firebase Authentication, losowy UID)</td>
       <td>Rozróżnienie użytkowników przy synchronizacji postępu; działa bez podawania jakichkolwiek danych osobowych</td>
       <td>Firebase Authentication (Google), UE</td></tr>
-  <tr><td><strong>Skrót identyfikatora instalacji</strong> — tylko gdy włączysz darmową dobę pełnego dostępu. Liczymy go z identyfikatora, który nadaje system Android, a na iPhonie z losowego identyfikatora zapisanego w pęku kluczy. Ze skrótu nie da się odtworzyć identyfikatora. Tylko w Aplikacji, nie na stronie pestka.app</td>
-      <td>Sprawdzenie, czy dobę bierze wiele kont z jednego urządzenia. Skrót nie służy do reklam ani do blokowania</td>
-      <td>Firestore (Google), region <code>europe-west3</code>, przy koncie</td></tr>
+  <tr><td><strong>Skrót identyfikatora urządzenia albo przeglądarki</strong> — tylko gdy włączasz darmową dobę pełnego dostępu. W Aplikacji liczymy go z identyfikatora, który nadaje system Android, a na iPhonie z losowego identyfikatora zapisanego w pęku kluczy. Na stronie pestka.app — z losowego identyfikatora, który strona zapisuje w przeglądarce dopiero wtedy, gdy prosisz o dobę. Ze skrótu nie da się odtworzyć identyfikatora</td>
+      <td>Jedna darmowa doba na urządzenie albo przeglądarkę: jeśli na tym urządzeniu dobę wzięło już inne konto, kolejnej nie włączymy. Pokazujemy wtedy tylko datę tamtej doby, nie to, które konto ją wzięło. Skrót nie służy do reklam ani do statystyk</td>
+      <td>Firestore (Google), region <code>europe-west3</code>, przy koncie i w rejestrze darmowych dób (bez danych konta poza jego identyfikatorem)</td></tr>
   <tr><td><strong>Dziennik nauki</strong>: identyfikator pytania, wybrana odpowiedź, czy była poprawna, czas, tryb (nauka / powtórka / egzamin próbny), ocena powtórki, wyniki egzaminów próbnych, znacznik czasu, model urządzenia (np. <code>android/SM-G781B</code>); jeśli odpowiesz na pytanie „Skąd wiesz o PEStce?” — wybrana odpowiedź (jedna z siedmiu do wyboru albo „Pomiń”); jeśli przerwiesz zakup w Aplikacji — jeden z czterech powodów (zamknięte okno sklepu, błąd sklepu, płatność w toku albo błąd serwera) i wybrany wariant, bez treści komunikatu; jeśli zobaczysz przypomnienie o końcu dostępu — Twój wybór: „Przedłuż” albo „Zamknij”; jeśli Aplikacja poprosi Cię o ocenę w sklepie — na którym ekranie, a jeśli wstrzyma prośbę (np. bo od poprzedniej minęło za mało czasu) — powód. Twojej oceny ani informacji, czy ją wystawiono, sklep nam nie przekazuje; czy Aplikacja zaproponowała Ci przypomnienia o nauce (po zestawie albo po zakupie), czy prośbę było widać bez przewijania i co wybrałeś („Przypominaj mi…” albo „Nie teraz”); które przypomnienie Aplikacja wyświetliła: sam rodzaj (powtórki, nauka kilka dni z rzędu, odnowiony limit, koniec dostępu, koniec doby pełnego dostępu, przypomnienie przed końcem doby, pytanie dnia) i dzień, bez treści; czy na ekranie startu doby wybrałeś „Przypomnij mi”, czy „Nie, dzięki”; przy pytaniu „Skąd wiesz o PEStce?” — czy zadaliśmy je pierwszy, czy drugi raz; jeśli po kilku dniach nauki za darmo odpowiesz na pytanie „Co by Cię przekonało do pełnego dostępu?” — wybrana odpowiedź (jedna z pięciu albo „Pomiń”) i to, że pytanie się pojawiło. Pytamy o to raz na konto</td>
       <td>Działanie aplikacji: powtórki (algorytm FSRS), predykcja wyniku, historia egzaminów próbnych; przywrócenie postępu po reinstalacji i na www; odpowiedź o źródle liczymy wyłącznie w zestawieniach, żeby wiedzieć, skąd przychodzą użytkownicy; przerwane zakupy i odpowiedzi na przypomnienie o końcu dostępu liczymy wyłącznie w zestawieniach, żeby wiedzieć, gdzie zakup się nie udaje i czy ludzie przedłużają dostęp; prośby o przypomnienia i wyświetlone przypomnienia liczymy wyłącznie w zestawieniach, żeby wiedzieć, ile osób widzi prośbę i ile przypomnień prowadzi z powrotem do nauki; odpowiedzi na pytanie po dobie liczymy wyłącznie w zestawieniach, żeby wiedzieć, czego brakuje osobom, które nie kupują pełnego dostępu</td>
       <td>Lokalnie (SQLite) + Firestore (Google), region <code>europe-west3</code>, kolekcja dostępna tylko dla właściciela konta</td></tr>
@@ -142,7 +142,10 @@ reklamowego.</strong></p>
 <p>Dziennik nauki i identyfikator konta przetwarzamy w celu wykonania usługi (art. 6 ust. 1 lit. b RODO),
 a także w celu rozwoju produktu w zestawieniach (art. 6 ust. 1 lit. f RODO; raporty publikowane tylko
 w zestawieniach od 5 osób wzwyż).</p>
-<p>Skrót identyfikatora instalacji przetwarzamy, żeby przeciwdziałać nadużyciom darmowej doby (art. 6 ust. 1 lit. f RODO).</p>
+<p>Skrót identyfikatora urządzenia albo przeglądarki przetwarzamy, żeby darmową dobę dało się wziąć raz na urządzenie, a nie raz na
+każde nowe konto (art. 6 ust. 1 lit. f RODO — przeciwdziałanie nadużyciom darmowej doby). Identyfikator w przeglądarce strona zapisuje
+dopiero wtedy, gdy prosisz o dobę; jest niezbędny do tej usługi, więc nie wymaga zgody na zapisanie informacji w przeglądarce
+(art. 399 Prawa komunikacji elektronicznej).</p>
 <p>Zbiorcze liczniki serwera prowadzimy w prawnie uzasadnionym interesie, którym jest utrzymanie i rozwój usługi
 (art. 6 ust. 1 lit. f RODO). Liczymy wyłącznie zapytania, które Aplikacja i tak wysyła do serwera, żeby działać;
 same sumy nie pozwalają nikogo zidentyfikować, więc przechowujemy je bez ograniczenia czasu.</p>
@@ -157,7 +160,9 @@ Twoim urządzeniu — tu podstawą jest także Twoja zgoda z art. 399 Prawa komu
 wycofasz tak samo łatwo, jak jej udzieliłeś: w Ustawieniach → Prywatność → Zgody. Wycofanie działa na przyszłość;
 przy wycofaniu zgody na statystyki Aplikacja kasuje z urządzenia losowy identyfikator instalacji, a strona —
 ciasteczka Google Analytics.</p>
-<p><strong>Okres przechowywania.</strong> Dziennik nauki, dane konta i skrót identyfikatora instalacji: do usunięcia konta. Statystyki użycia:
+<p><strong>Okres przechowywania.</strong> Dziennik nauki i dane konta: do usunięcia konta. Skrót identyfikatora urządzenia albo
+przeglądarki: przy koncie do usunięcia konta, a w rejestrze darmowych dób przez 2 lata od ostatniej doby na tym urządzeniu. Po usunięciu
+konta rejestr nie zawiera już jego identyfikatora; sam skrót zostaje, żeby usunięcie konta i założenie nowego nie dawało kolejnej doby. Statystyki użycia:
 <strong>14 miesięcy</strong> od zdarzenia, niezależnie od konta — nie są z nim powiązane. Raporty awarii: 90 dni
 (okres Firebase Crashlytics).</p>
 <p>Dane zakupu na stronie przetwarzamy, żeby zawrzeć i wykonać umowę (art. 6 ust. 1 lit. b RODO), wystawić fakturę i prowadzić
@@ -183,7 +188,9 @@ ciasteczek</strong>. Jeśli wybierzesz „Nauka i statystyki”, Google Analytic
 <code>_ga</code> i <code>_ga_&lt;identyfikator&gt;</code> (losowy identyfikator przeglądarki, ważny do 2 lat). Po
 wybraniu „Tylko nauka” albo po wycofaniu zgody strona ich nie zapisuje, a istniejące kasuje. Postęp nauki strona
 trzyma w pamięci przeglądarki (IndexedDB i <code>localStorage</code>) — to jest niezbędne do działania i nie
-wymaga zgody.</p>
+wymaga zgody. Gdy prosisz o darmową dobę, strona zapisuje tam też losowy identyfikator przeglądarki (w obu miejscach naraz, żeby
+przetrwał wyczyszczenie jednego z nich). Służy wyłącznie do tego, żeby dobę dało się wziąć raz w tej przeglądarce; nie trafia do
+statystyk. Usuniesz go, czyszcząc dane strony pestka.app w przeglądarce.</p>
 
 <h2>Udostępnianie</h2>
 <p>Dane nie są sprzedawane ani przekazywane podmiotom trzecim w celach marketingowych. Podmiotami
@@ -265,7 +272,12 @@ the website instead, so no purchase is counted twice. On pestka.app the Google
 Analytics code is not loaded and no Google Analytics cookies are set before you consent. Exam content is stored on
 your device: on first launch the app downloads the questions of your chosen specialty from
 <code>paczki.pestka.app</code> (an internet connection is needed then); after that, studying, reviews, mock exams
-and the score forecast work offline. Your study log (question id, chosen answer, correctness, timing, mode, mock results,
+and the score forecast work offline. The free full-access day is granted once per device or browser: when you take it, we store
+a keyed hash of the device identifier (Android ID, or a random identifier in the iOS keychain) or of a random browser identifier
+that pestka.app saves in localStorage and IndexedDB only when you ask for the day (strictly necessary for that service, no consent
+needed). If another account has already used the day on that device, we decline and show only the date. The hash cannot be
+reversed; it stays with your account until you delete it and in the register of free days for 2 years after the last day on that
+device, without your account ID after deletion. Your study log (question id, chosen answer, correctness, timing, mode, mock results,
 device model, and — if you answer it — where you heard about the app and what would convince you to buy full access, the reason code of an interrupted purchase and your choice in the access-ending reminder, and whether and where the app asked you to rate it in the store — the store never tells us your rating) is stored locally and synced under an anonymous Firebase UID to Cloud Firestore in the EU
 (<code>europe-west3</code>) so it survives reinstalls; access is restricted to the account owner. Signing in with
 Google or Apple is optional and adds your e-mail and account id to Firebase Authentication. If you signed in with
