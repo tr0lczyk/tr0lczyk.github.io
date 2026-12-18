@@ -130,7 +130,7 @@ Ta polityka opisuje, co Aplikacja faktycznie przetwarza — i czego nie robi.</p
   <tr><td><strong>Lista zablokowanych autorów</strong> (skróty identyfikatorów autorów, których komentarzy nie chcesz widzieć)</td>
       <td>Ukrycie tych komentarzy u Ciebie</td>
       <td>Tylko na Twoim urządzeniu; nie wysyłamy jej na serwer</td></tr>
-  <tr><td><strong>Newsletter</strong> — tylko jeśli sam się zapiszesz (na <a href="https://pestka.app/newsletter">pestka.app/newsletter</a>, w poradniku „Jak zdać PES”, w Profilu, polem przy logowaniu albo przyciskiem „Tak, zapisz” na karcie po zalogowaniu, po egzaminie próbnym lub na końcu doby) i potwierdzisz zapis linkiem z maila: adres e-mail, wybrane Dziedziny (nieobowiązkowe), miejsce zapisu, wersja brzmienia zgody, data zapisu i potwierdzenia (Brevo zapisuje też adres IP, z którego kliknięto link), a przy każdym newsletterze informacja, czy i kiedy go otworzysz i klikniesz w nim link — przypisana do Twojego adresu. Zapisujemy też skrót adresu IP i skrót adresu e-mail, żeby ograniczyć liczbę zapisów z jednego miejsca i na jeden adres; kasujemy je najpóźniej następnego dnia. Konto w PEStce nie oznacza zapisu. W przeglądarce zapisujemy też, czy i ile razy pytaliśmy o newsletter i czy odmówiłeś, żeby nie pytać częściej, niż obiecujemy</td>
+  <tr><td><strong>Newsletter</strong> — tylko jeśli sam się zapiszesz (na <a href="https://pestka.app/newsletter">pestka.app/newsletter</a>, w poradniku „Jak zdać PES”, w Profilu, polem przy logowaniu albo przyciskiem „Tak, zapisz” na karcie po zalogowaniu, po egzaminie próbnym lub na końcu doby): adres e-mail, wybrane Dziedziny (nieobowiązkowe), miejsce zapisu, wersja brzmienia zgody i data zapisu, a przy każdym newsletterze informacja, czy i kiedy go otworzysz i klikniesz w nim link — przypisana do Twojego adresu. Zapisujemy też skrót adresu IP i skrót adresu e-mail, żeby ograniczyć liczbę zapisów z jednego miejsca i na jeden adres; kasujemy je najpóźniej następnego dnia. Przed zapisem sprawdzamy w DNS, czy domena Twojego adresu przyjmuje pocztę. Nic przy tym na ten adres nie wysyłamy. Konto w PEStce nie oznacza zapisu. W przeglądarce zapisujemy też, czy i ile razy pytaliśmy o newsletter i czy odmówiłeś, żeby nie pytać częściej, niż obiecujemy</td>
       <td>Wysyłka newslettera (najwyżej 2 maile w miesiącu): nowe sesje i pytania CEM, zdawalność PES, nowe wyjaśnienia oraz konferencje, kursy i ważne wydarzenia medyczne dla zdających PES, także organizowane przez partnerów. Ocena, które treści są przydatne (otwarcia i kliknięcia). Twojego adresu nie przekazujemy partnerom. Jeśli wiadomość dotyczy jednej Dziedziny, wysyłamy ją tylko osobom, które ją wybrały</td>
       <td>Brevo (Sendinblue SAS, Francja), UE; skróty do limitu zapisów: Firestore (Google), region <code>europe-west3</code></td></tr>
   <tr><td>Ustawienia (motyw, wybrana dziedzina)</td><td>Wygoda</td><td>Tylko lokalnie</td></tr>
@@ -188,8 +188,8 @@ z numerem PESEL, adresem e-mail, numerem telefonu i linkiem, zanim je zapiszemy;
 <p><strong>Newsletter</strong> wysyłamy wyłącznie na podstawie Twojej zgody (art. 6 ust. 1 lit. a RODO) na otrzymywanie informacji
 handlowych drogą elektroniczną (art. 398 Prawa komunikacji elektronicznej). Ta sama zgoda pozwala Brevo zapisywać, czy i kiedy otworzysz mail i klikniesz w nim link (art. 399 Prawa komunikacji elektronicznej).
 Ta informacja nie jest anonimowa: jest przypisana do Twojego adresu. Używamy jej, żeby ocenić, które treści są przydatne. Zgoda jest osobnym, niezaznaczonym polem formularza
-i nie jest warunkiem korzystania z Aplikacji ani ze strony. Zapis działa dopiero po kliknięciu linku w mailu potwierdzającym;
-bez kliknięcia nie wysyłamy nic więcej. Zgodę wycofasz w każdej chwili linkiem w stopce każdego maila albo pisząc na
+i nie jest warunkiem korzystania z Aplikacji ani ze strony. Zapisujemy Cię od razu. Jeśli się wypiszesz, ponowny zapis nie wznowi
+wysyłki; napisz wtedy na kontakt@pestka.app. Zgodę wycofasz w każdej chwili linkiem w stopce każdego maila albo pisząc na
 kontakt@pestka.app. Wycofanie nie zmienia tego, że wcześniejsze wysyłki były zgodne z prawem. Dane newslettera przechowujemy
 do wycofania zgody, a po wypisaniu Brevo zachowuje sam adres na liście wypisanych, żeby nie wysłać na niego kolejnej wiadomości.</p>
 
@@ -227,8 +227,8 @@ my ich nie dostajemy. Zasady PayPro: <a href="https://www.przelewy24.pl/obowiaze
 <p><strong>Brevo</strong> wysyła także potwierdzenie zakupu na stronie pestka.app: dostaje Twój adres e-mail i treść tego potwierdzenia
 (produkt, cena, numer zamówienia, regulamin w załączniku, a jeśli poprosisz o fakturę — dane do faktury). Gdy poprosisz o fakturę,
 Brevo dostarcza też nam mail z danymi do jej wystawienia.</p>
-<p><strong>Brevo</strong> prowadzi też listę newslettera: wysyła mail potwierdzający, a po kliknięciu linku przechowuje Twój adres,
-wybrane Dziedziny, miejsce zapisu i wersję zgody i wysyła newsletter. Przy każdym newsletterze zapisuje, czy i kiedy go otworzysz
+<p><strong>Brevo</strong> prowadzi też listę newslettera: przechowuje Twój adres,
+wybrane Dziedziny, miejsce zapisu i wersję zgody oraz wysyła newsletter. Przy każdym newsletterze zapisuje, czy i kiedy go otworzysz
 i klikniesz w nim link, przypisując to do Twojego adresu.</p>
 <p><strong>Udostępnianie zestawu pytań.</strong> Link do zestawu tworzy Twoje urządzenie. Zawiera numery pytań, a wynik tylko
 wtedy, gdy go dołączysz: przy każdym pytaniu „dobrze” albo „źle”, bez Twoich odpowiedzi. Nie zapisujemy linków u siebie.
@@ -329,11 +329,12 @@ account) or at <a href="https://pestka.app/konto/usun">pestka.app/konto/usun</a>
 (physicians); not a medical device. Controller: Mateusz Olczyk, <a href="mailto:kontakt@pestka.app">kontakt@pestka.app</a>.</p>
 <p>The PEStka newsletter
 (new CEM sessions and questions, PES pass rates, new explanations, and conferences, courses and important medical events for PES candidates, including those run by partners; at most 2 e-mails a month) is sent only
-if you sign up at <a href="https://pestka.app/newsletter">pestka.app/newsletter</a>, tick the separate, unticked consent box and
-confirm via the link in the confirmation e-mail. Legal basis: your consent (Art. 6(1)(a) GDPR, Art. 398 of the Polish Electronic
+if you sign up at <a href="https://pestka.app/newsletter">pestka.app/newsletter</a> or elsewhere on the site and give your separate consent
+(an unticked box, or a sign-up button with the consent text next to it); you are added to the list straight away. Legal basis: your consent (Art. 6(1)(a) GDPR, Art. 398 of the Polish Electronic
 Communications Law). Brevo keeps the list (e-mail address, chosen specialties, where you signed up, consent version) and records, linked to your
 address, whether and when you open each newsletter and click its links; we use this to judge which content is useful, under the same consent. Withdraw
-consent at any time via the link in every newsletter; we keep the data until you do. Your address is not shared with partners.</p>
+consent at any time via the link in every newsletter; we keep the data until you do. After you unsubscribe, signing up again does not
+restart the newsletter; write to kontakt@pestka.app instead. Your address is not shared with partners.</p>
 </main>
 </body>
 </html>
